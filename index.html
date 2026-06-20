@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WAH FUNG TRACTORS — 挖掘机 & 反铲装载机出租</title>
+  <meta name="description" content="WAH FUNG TRACTORS — 专业挖掘机与反铲装载机出租服务。可靠机械，准时交付。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --yellow: #FFD600;
+      --dark: #1a1a1a;
+      --orange: #FF6D00;
+      --white: #fff;
+      --gray: #f5f5f5;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      color: var(--dark);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1rem 2rem;
+      background: rgba(26,26,26,0.95);
+      backdrop-filter: blur(8px);
+    }
+    .logo {
+      font-weight: 900; font-size: 1.4rem; color: var(--yellow);
+      letter-spacing: 2px;
+    }
+    .logo span { color: var(--white); }
+    nav a {
+      color: var(--white); text-decoration: none; margin-left: 2rem;
+      font-weight: 600; font-size: 0.95rem; transition: color 0.2s;
+    }
+    nav a:hover { color: var(--yellow); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      background: var(--dark);
+      display: flex; align-items: center; justify-content: center;
+      text-align: center; padding: 6rem 2rem 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background:
+        repeating-linear-gradient(
+          -45deg,
+          transparent,
+          transparent 40px,
+          rgba(255,214,0,0.03) 40px,
+          rgba(255,214,0,0.03) 80px
+        );
+    }
+    .hero-content { position: relative; z-index: 1; max-width: 800px; }
+
+    .hero .badge {
+      display: inline-block;
+      background: var(--orange);
+      color: var(--white);
+      padding: 0.4rem 1.2rem;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+
+    .hero h1 {
+      font-size: clamp(2.5rem, 7vw, 5rem);
+      font-weight: 900;
+      color: var(--white);
+      line-height: 1.1;
+      margin-bottom: 1.5rem;
+    }
+    .hero h1 .highlight {
+      color: var(--yellow);
+      display: inline-block;
+      position: relative;
+    }
+    .hero h1 .highlight::after {
+      content: '';
+      position: absolute; bottom: -4px; left: 0; right: 0;
+      height: 6px; background: var(--orange); border-radius: 3px;
+    }
+
+    .hero p {
+      font-size: 1.2rem; color: #ccc;
+      max-width: 550px; margin: 0 auto 2.5rem;
+      line-height: 1.6;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 1rem 2.5rem;
+      font-size: 1.1rem;
+      font-weight: 800;
+      border: none; border-radius: 8px;
+      cursor: pointer; text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(0,0,0,0.3); }
+
+    .btn-primary {
+      background: var(--yellow); color: var(--dark);
+    }
+    .btn-outline {
+      background: transparent; color: var(--yellow);
+      border: 2px solid var(--yellow);
+      margin-left: 1rem;
+    }
+    .btn-outline:hover { background: var(--yellow); color: var(--dark); }
+
+    /* ── STATS BAR ── */
+    .stats {
+      background: var(--yellow);
+      display: flex; justify-content: center; flex-wrap: wrap;
+      gap: 3rem; padding: 2.5rem 2rem;
+    }
+    .stat { text-align: center; }
+    .stat .num {
+      font-size: 2.5rem; font-weight: 900; color: var(--dark);
+    }
+    .stat .label {
+      font-size: 0.9rem; font-weight: 600; color: rgba(0,0,0,0.6);
+      text-transform: uppercase; letter-spacing: 1px;
+    }
+
+    /* ── SECTIONS ── */
+    section { padding: 5rem 2rem; }
+    .section-title {
+      text-align: center; margin-bottom: 3rem;
+    }
+    .section-title h2 {
+      font-size: 2.5rem; font-weight: 900; margin-bottom: 0.5rem;
+    }
+    .section-title p { color: #666; font-size: 1.1rem; }
+
+    /* ── SERVICES ── */
+    .services { background: var(--gray); }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem; max-width: 1000px; margin: 0 auto;
+    }
+    .card {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 2.5rem;
+      text-align: center;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+      transition: transform 0.3s, box-shadow 0.3s;
+      border-top: 5px solid var(--yellow);
+    }
+    .card:hover { transform: translateY(-8px); box-shadow: 0 12px 40px rgba(0,0,0,0.12); }
+    .card .icon {
+      font-size: 3.5rem; margin-bottom: 1rem;
+    }
+    .card h3 { font-size: 1.4rem; font-weight: 800; margin-bottom: 0.8rem; }
+    .card p { color: #666; line-height: 1.6; }
+    .card .tag {
+      display: inline-block; margin-top: 1rem;
+      background: var(--yellow); color: var(--dark);
+      padding: 0.3rem 1rem; border-radius: 50px;
+      font-weight: 700; font-size: 0.8rem;
+      text-transform: uppercase;
+    }
+
+    /* ── WHY US ── */
+    .why-us { background: var(--dark); color: var(--white); }
+    .why-us .section-title h2 { color: var(--white); }
+    .why-us .section-title p { color: #aaa; }
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 2rem; max-width: 900px; margin: 0 auto;
+    }
+    .feature {
+      text-align: center; padding: 2rem;
+      border: 2px solid rgba(255,214,0,0.2);
+      border-radius: 16px;
+      transition: border-color 0.3s, background 0.3s;
+    }
+    .feature:hover {
+      border-color: var(--yellow);
+      background: rgba(255,214,0,0.05);
+    }
+    .feature .icon { font-size: 2.5rem; margin-bottom: 0.8rem; }
+    .feature h4 { font-size: 1.1rem; font-weight: 700; margin-bottom: 0.5rem; color: var(--yellow); }
+    .feature p { color: #aaa; font-size: 0.95rem; line-height: 1.5; }
+
+    /* ── CTA ── */
+    .cta {
+      background: linear-gradient(135deg, var(--orange), #e65100);
+      text-align: center; color: var(--white);
+      padding: 5rem 2rem;
+    }
+    .cta h2 { font-size: 2.5rem; font-weight: 900; margin-bottom: 1rem; }
+    .cta p { font-size: 1.2rem; margin-bottom: 2rem; opacity: 0.9; }
+    .cta .btn {
+      background: var(--white); color: var(--dark);
+      font-size: 1.2rem; padding: 1.2rem 3rem;
+    }
+
+    .phone-link {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      font-size: 1.8rem; font-weight: 900; color: var(--white);
+      text-decoration: none; margin-top: 1.5rem;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--dark); color: #888;
+      text-align: center; padding: 2rem;
+      font-size: 0.9rem;
+    }
+    footer strong { color: var(--yellow); }
+
+    /* ── SCROLL ANIMATION ── */
+    .reveal {
+      opacity: 0; transform: translateY(30px);
+      transition: opacity 0.6s, transform 0.6s;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── MOBILE ── */
+    @media (max-width: 600px) {
+      nav a { display: none; }
+      .stats { gap: 1.5rem; }
+      .btn-outline { margin-left: 0; margin-top: 1rem; }
+      .hero .buttons { display: flex; flex-direction: column; align-items: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">WAH FUNG <span>TRACTORS</span></div>
+  <div>
+    <a href="#services">服务</a>
+    <a href="#why">为什么选我们</a>
+    <a href="#contact">联系我们</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="badge">🔥 专业机械出租</div>
+    <h1>需要<span class="highlight">挖掘机</span>？<br>我们随时待命</h1>
+    <p>WAH FUNG TRACTORS — 提供可靠的挖掘机与反铲装载机出租服务。机械保养良好，准时送达工地。</p>
+    <div class="buttons">
+      <a href="#contact" class="btn btn-primary">立即询价</a>
+      <a href="#services" class="btn btn-outline">了解服务</a>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat">
+    <div class="num" data-target="15">0</div>
+    <div class="label">年经验</div>
+  </div>
+  <div class="stat">
+    <div class="num" data-target="50">0</div>
+    <div class="label">台机械</div>
+  </div>
+  <div class="stat">
+    <div class="num" data-target="500">0</div>
+    <div class="label">项目完成</div>
+  </div>
+  <div class="stat">
+    <div class="num" data-target="100">0</div>
+    <div class="label">% 准时交付</div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="section-title reveal">
+    <h2>我们的服务</h2>
+    <p>专业机械，满足你的工地需求</p>
+  </div>
+  <div class="cards">
+    <div class="card reveal">
+      <div class="icon">🏗️</div>
+      <h3>挖掘机出租</h3>
+      <p>各种吨位的挖掘机供你选择，适用于土方开挖、地基施工、拆除工程等。</p>
+      <span class="tag">⭐ 主营服务</span>
+    </div>
+    <div class="card reveal">
+      <div class="icon">🚜</div>
+      <h3>反铲装载机出租</h3>
+      <p>灵活多用的反铲装载机，挖掘与装载一机搞定，小型工地的最佳选择。</p>
+      <span class="tag">热门</span>
+    </div>
+    <div class="card reveal">
+      <div class="icon">🛠️</div>
+      <h3>配套服务</h3>
+      <p>提供运输、操作员派遣及设备维护支持，让你安心施工。</p>
+      <span class="tag">全方位</span>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="why-us" id="why">
+  <div class="section-title reveal">
+    <h2>为什么选 WAH FUNG？</h2>
+    <p>我们不只是出租机械，我们提供安心</p>
+  </div>
+  <div class="features">
+    <div class="feature reveal">
+      <div class="icon">⚡</div>
+      <h4>快速响应</h4>
+      <p>接到需求后迅速安排机械到场，不耽误你的工期</p>
+    </div>
+    <div class="feature reveal">
+      <div class="icon">🔧</div>
+      <h4>保养良好</h4>
+      <p>所有机械定期保养检修，确保工地安全运行</p>
+    </div>
+    <div class="feature reveal">
+      <div class="icon">💰</div>
+      <h4>价格合理</h4>
+      <p>透明报价，无隐藏费用，长期合作更优惠</p>
+    </div>
+    <div class="feature reveal">
+      <div class="icon">🤝</div>
+      <h4>值得信赖</h4>
+      <p>多年行业口碑，客户回头率高，值得你信赖</p>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta" id="contact">
+  <h2 class="reveal">准备好开工了吗？</h2>
+  <p class="reveal">马上联系我们，获取最优报价！</p>
+  <a href="tel:+60123456789" class="btn reveal">📞 拨打电话询价</a>
+  <br>
+  <a href="tel:+60123456789" class="phone-link reveal">📱 012-345 6789</a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>&copy; 2026 <strong>WAH FUNG TRACTORS</strong>. All rights reserved.</p>
+</footer>
+
+<script>
+  // Counter animation
+  const counters = document.querySelectorAll('.num[data-target]');
+  const startCounters = () => {
+    counters.forEach(el => {
+      const target = +el.dataset.target;
+      const step = Math.max(1, Math.floor(target / 60));
+      let current = 0;
+      const update = () => {
+        current += step;
+        if (current >= target) { el.textContent = target + '+'; return; }
+        el.textContent = current;
+        requestAnimationFrame(update);
+      };
+      update();
+    });
+  };
+
+  // Reveal on scroll
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.15 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Start counters when stats visible
+  const statsObs = new IntersectionObserver((entries) => {
+    if (entries[0].isIntersecting) { startCounters(); statsObs.disconnect(); }
+  }, { threshold: 0.5 });
+  statsObs.observe(document.querySelector('.stats'));
+</script>
+
+</body>
+</html>
